@@ -311,6 +311,7 @@ class Translations$editor$en {
 	late final Translations$editor$imageOptions$en imageOptions = Translations$editor$imageOptions$en.internal(_root);
 	late final Translations$editor$selectionBar$en selectionBar = Translations$editor$selectionBar$en.internal(_root);
 	late final Translations$editor$menu$en menu = Translations$editor$menu$en.internal(_root);
+	late final Translations$editor$exportPages$en exportPages = Translations$editor$exportPages$en.internal(_root);
 	late final Translations$editor$photoPdfError$en photoPdfError = Translations$editor$photoPdfError$en.internal(_root);
 	late final Translations$editor$readOnlyBanner$en readOnlyBanner = Translations$editor$readOnlyBanner$en.internal(_root);
 	late final Translations$editor$versionTooNew$en versionTooNew = Translations$editor$versionTooNew$en.internal(_root);
@@ -1310,6 +1311,27 @@ class Translations$editor$menu$en {
 
 	late final Translations$editor$menu$boxFits$en boxFits = Translations$editor$menu$boxFits$en.internal(_root);
 	late final Translations$editor$menu$bgPatterns$en bgPatterns = Translations$editor$menu$bgPatterns$en.internal(_root);
+}
+
+// Path: editor.exportPages
+class Translations$editor$exportPages$en {
+	Translations$editor$exportPages$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Export pages'
+	String get title => 'Export pages';
+
+	/// en: 'All pages, or e.g. 1, 4-6'
+	String get hint => 'All pages, or e.g. 1, 4-6';
+
+	/// en: 'Enter pages between 1 and $n, like 1, 4-6'
+	String invalid({required Object n}) => 'Enter pages between 1 and ${n}, like 1, 4-6';
+
+	/// en: 'Export'
+	String get export => 'Export';
 }
 
 // Path: editor.photoPdfError

@@ -355,6 +355,11 @@ editor:
       staffs: Staffs
       tablature: Tablature
       cornell: Cornell
+  exportPages:
+    title: Export pages
+    hint: "All pages, or e.g. 1, 4-6"
+    invalid: "Enter pages between 1 and $n, like 1, 4-6"
+    export: Export
   photoPdfError:
     title: Error
     message: "PDF files cannot be added as image. Use \"@:editor.menu.import > PDF\" for that."

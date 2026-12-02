@@ -223,6 +223,7 @@ class _Translations$editor$es extends Translations$editor$en {
 	@override late final _Translations$editor$imageOptions$es imageOptions = _Translations$editor$imageOptions$es._(_root);
 	@override late final _Translations$editor$selectionBar$es selectionBar = _Translations$editor$selectionBar$es._(_root);
 	@override late final _Translations$editor$menu$es menu = _Translations$editor$menu$es._(_root);
+	@override late final _Translations$editor$exportPages$es exportPages = _Translations$editor$exportPages$es._(_root);
 	@override late final _Translations$editor$photoPdfError$es photoPdfError = _Translations$editor$photoPdfError$es._(_root);
 	@override late final _Translations$editor$readOnlyBanner$es readOnlyBanner = _Translations$editor$readOnlyBanner$es._(_root);
 	@override late final _Translations$editor$versionTooNew$es versionTooNew = _Translations$editor$versionTooNew$es._(_root);
@@ -792,6 +793,19 @@ class _Translations$editor$menu$es extends Translations$editor$menu$en {
 	@override String get watchServer => 'Esté atento a las actualizaciones en el servidor.';
 	@override String get watchServerReadOnly => 'La edición está deshabilitada mientras se mira el servidor.';
 	@override String get lineHeightDescription => 'También controla el tamaño del texto de las notas escritas.';
+}
+
+// Path: editor.exportPages
+class _Translations$editor$exportPages$es extends Translations$editor$exportPages$en {
+	_Translations$editor$exportPages$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exportar páginas';
+	@override String get hint => 'Todas las páginas, o p. ej. 1, 4-6';
+	@override String invalid({required Object n}) => 'Escribe páginas entre 1 y ${n}, como 1, 4-6';
+	@override String get export => 'Exportar';
 }
 
 // Path: editor.photoPdfError

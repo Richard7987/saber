@@ -30,6 +30,7 @@ import 'package:saber/components/theming/saber_theme.dart';
 import 'package:saber/components/toolbar/color_bar.dart';
 import 'package:saber/components/toolbar/editor_bottom_sheet.dart';
 import 'package:saber/components/toolbar/editor_page_manager.dart';
+import 'package:saber/components/toolbar/export_pages_dialog.dart';
 import 'package:saber/components/toolbar/toolbar.dart';
 import 'package:saber/data/editor/editor_core_info.dart';
 import 'package:saber/data/editor/editor_exporter.dart';
@@ -1420,7 +1421,24 @@ class EditorState extends State<Editor> {
   }
 
   Future exportAsPdf(BuildContext context) async {
-    final pdf = await EditorExporter.generatePdf(coreInfo, context);
+    // The empty last page isn't exported
+    final pageCount =
+        coreInfo.pages.length -
+        (coreInfo.pages.lastOrNull?.isEmpty ?? false ? 1 : 0);
+    List<int>? pageIndices;
+    if (pageCount > 1) {
+      pageIndices = await showDialog<List<int>>(
+        context: context,
+        builder: (context) => ExportPagesDialog(pageCount: pageCount),
+      );
+      if (pageIndices == null || !context.mounted) return;
+    }
+
+    final pdf = await EditorExporter.generatePdf(
+      coreInfo,
+      context,
+      pageIndices: pageIndices,
+    );
     final bytes = await pdf.save();
     if (!context.mounted) return;
     await FileManager.exportFile(

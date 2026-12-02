@@ -28,14 +28,24 @@ abstract class EditorExporter {
     return stroke.toolId == .highlighter || stroke.toolId == .pencil;
   }
 
+  /// Exports the pages at [pageIndices], or all pages if null.
   static Future<pw.Document> generatePdf(
     EditorCoreInfo coreInfo,
-    BuildContext context,
-  ) async {
+    BuildContext context, {
+    List<int>? pageIndices,
+  }) async {
     if (coreInfo.pages.isNotEmpty && coreInfo.pages.last.isEmpty) {
       // don't export the empty last page
       coreInfo = coreInfo.copyWith(
         pages: coreInfo.pages.toList()..removeLast(),
+      );
+    }
+    if (pageIndices != null) {
+      coreInfo = coreInfo.copyWith(
+        pages: [
+          for (final pageIndex in pageIndices)
+            if (pageIndex < coreInfo.pages.length) coreInfo.pages[pageIndex],
+        ],
       );
     }
 

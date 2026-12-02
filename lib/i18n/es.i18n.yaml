@@ -353,6 +353,11 @@ editor:
     watchServer(OUTDATED): Esté atento a las actualizaciones en el servidor.
     watchServerReadOnly(OUTDATED): La edición está deshabilitada mientras se mira el servidor.
     lineHeightDescription(OUTDATED): También controla el tamaño del texto de las notas escritas.
+  exportPages:
+    title: Exportar páginas
+    hint: "Todas las páginas, o p. ej. 1, 4-6"
+    invalid: "Escribe páginas entre 1 y $n, como 1, 4-6"
+    export: Exportar
   photoPdfError:
     title(OUTDATED): Error
     message(OUTDATED): "No se pueden añadir archivos PDF como imagen. Usa \"@:editor.menu.import > PDF\" para eso."
