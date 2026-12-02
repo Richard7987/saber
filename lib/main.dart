@@ -18,6 +18,7 @@ import 'package:saber/components/canvas/pencil_shader.dart';
 import 'package:saber/components/theming/dynamic_material_app.dart';
 import 'package:saber/data/file_manager/file_manager.dart';
 import 'package:saber/data/flavor_config.dart';
+import 'package:saber/data/nextcloud/auto_sync.dart';
 import 'package:saber/data/nextcloud/nc_http_overrides.dart';
 import 'package:saber/data/nextcloud/saber_syncer.dart';
 import 'package:saber/data/prefs.dart';
@@ -146,6 +147,7 @@ void startSyncAfterLoaded() async {
   // start syncing
   syncer.downloader.refresh();
   syncer.uploader.refresh();
+  AutoSync.start();
 }
 
 void setLocale() {
