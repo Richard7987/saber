@@ -97,6 +97,8 @@ Future<void> appRunner(List<String> args) async {
     stows.locale.waitUntilRead(),
     stows.url.waitUntilRead(),
     stows.allowInsecureConnections.waitUntilRead(),
+    stows.startupPage.waitUntilRead(),
+    stows.recentFiles.waitUntilRead(),
     PencilShader.init(),
     Printing.info().then((info) {
       Editor.canRasterPdf = info.canRaster;
@@ -269,6 +271,43 @@ class const App({super.key}) extends StatefulWidget {
     ],
   );
 
+  /// Opens what the user chose in [stows.startupPage].
+  /// Notes are opened on top of the home page, so going back returns there.
+  static void openStartupPage() {
+    switch (stows.startupPage.value) {
+      case .home:
+        break;
+      case .lastNote:
+        final path = lastNotePath(stows.recentFiles.value);
+        if (path != null) _router.push(RoutePaths.editFilePath(path));
+      case .newNote:
+        _router.push(RoutePaths.edit);
+      case .whiteboard:
+        _router.go(
+          pathToFunction(RoutePaths.home)({
+            'subpage': HomePage.whiteboardSubpage,
+          }),
+        );
+    }
+  }
+
+  /// The most recently accessed note that still exists, without extension.
+  @visibleForTesting
+  static String? lastNotePath(List<String> recentFiles) {
+    for (final file in recentFiles) {
+      final extension = p.extension(file);
+      if (extension != Editor.extension &&
+          extension != Editor.extensionOldJson) {
+        continue;
+      }
+      final path = file.substring(0, file.length - extension.length);
+      if (Editor.isReservedPath(path)) continue;
+      if (!FileManager.getFile(file).existsSync()) continue;
+      return path;
+    }
+    return null;
+  }
+
   static void openFile(SharedFile file) async {
     final filePath = file.value;
     if (file.type != SharedMediaType.FILE || filePath == null) return;
@@ -321,6 +360,8 @@ class _AppState extends State<App> {
       FlutterSharingIntent.instance.getInitialSharing().then((
         List<SharedFile> files,
       ) {
+        // A file opened from another app takes the place of the startup page
+        if (files.isEmpty) App.openStartupPage();
         for (final file in files) {
           App.openFile(file);
         }
@@ -333,6 +374,10 @@ class _AppState extends State<App> {
           App.openFile(file);
         }
       });
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => App.openStartupPage(),
+      );
     }
   }
 

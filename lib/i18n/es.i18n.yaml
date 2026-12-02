@@ -104,6 +104,7 @@ settings:
     appTheme: Tema de la aplicación
     platform: Tipo de tema
     layoutSize: Tipo de disposición
+    startupPage: Al abrir Saber
     customAccentColor: Color de acento personalizado
     hyperlegibleFont: Fuente hiperlegible
     shouldCheckForUpdates: Buscar actualizaciones de Saber automáticamente
@@ -158,6 +159,11 @@ settings:
     auto: Auto
     phone: Teléfono
     tablet: Tablet
+  startupPages:
+    home: Inicio
+    lastNote: Última nota
+    newNote: Nota nueva
+    whiteboard: Pizarra
   accentColorPicker:
     pickAColor: Elegir un color
   systemLanguage: Idioma del sistema

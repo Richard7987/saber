@@ -11,6 +11,7 @@ import 'package:saber/components/navbar/responsive_navbar.dart';
 import 'package:saber/data/codecs/base64_codec.dart';
 import 'package:saber/data/flavor_config.dart';
 import 'package:saber/data/quota.dart';
+import 'package:saber/data/routes.dart';
 import 'package:saber/data/sentry/sentry_consent.dart';
 import 'package:saber/data/tools/highlighter.dart';
 import 'package:saber/data/tools/pen.dart';
@@ -109,6 +110,13 @@ class Stows {
     'layoutSize',
     LayoutSize.auto,
     codec: LayoutSize.codec,
+    volatile: !_isOnMainIsolate,
+  );
+
+  final startupPage = PlainStow(
+    'startupPage',
+    StartupPage.home,
+    codec: StartupPage.codec,
     volatile: !_isOnMainIsolate,
   );
 

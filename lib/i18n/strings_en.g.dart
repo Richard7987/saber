@@ -132,6 +132,7 @@ class Translations$settings$en {
 	late final Translations$settings$prefDescriptions$en prefDescriptions = Translations$settings$prefDescriptions$en.internal(_root);
 	late final Translations$settings$themeModes$en themeModes = Translations$settings$themeModes$en.internal(_root);
 	late final Translations$settings$layoutSizes$en layoutSizes = Translations$settings$layoutSizes$en.internal(_root);
+	late final Translations$settings$startupPages$en startupPages = Translations$settings$startupPages$en.internal(_root);
 	late final Translations$settings$accentColorPicker$en accentColorPicker = Translations$settings$accentColorPicker$en.internal(_root);
 
 	/// en: 'Auto'
@@ -662,6 +663,9 @@ class Translations$settings$prefLabels$en {
 	/// en: 'Layout type'
 	String get layoutSize => 'Layout type';
 
+	/// en: 'Open on startup'
+	String get startupPage => 'Open on startup';
+
 	/// en: 'Custom accent color'
 	String get customAccentColor => 'Custom accent color';
 
@@ -818,6 +822,27 @@ class Translations$settings$layoutSizes$en {
 
 	/// en: 'Tablet'
 	String get tablet => 'Tablet';
+}
+
+// Path: settings.startupPages
+class Translations$settings$startupPages$en {
+	Translations$settings$startupPages$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Home'
+	String get home => 'Home';
+
+	/// en: 'Last note'
+	String get lastNote => 'Last note';
+
+	/// en: 'New note'
+	String get newNote => 'New note';
+
+	/// en: 'Whiteboard'
+	String get whiteboard => 'Whiteboard';
 }
 
 // Path: settings.accentColorPicker

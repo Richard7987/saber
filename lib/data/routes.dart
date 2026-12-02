@@ -4,6 +4,7 @@ import 'package:path_to_regexp/path_to_regexp.dart';
 import 'package:saber/components/theming/adaptive_icon.dart';
 import 'package:saber/i18n/strings.g.dart';
 import 'package:saber/pages/home/home.dart';
+import 'package:stow_codecs/stow_codecs.dart';
 
 // workaround to assign strings as enum values
 abstract class RoutePaths {
@@ -84,3 +85,13 @@ class const HomeRoute._(
   final String path, {
   required final NavigationDestination destination,
 });
+
+/// What Saber opens on startup, set in the settings.
+enum StartupPage {
+  home,
+  lastNote,
+  newNote,
+  whiteboard;
+
+  static const codec = EnumCodec(values);
+}

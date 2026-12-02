@@ -104,6 +104,7 @@ settings:
     appTheme: App theme
     platform: Theme type
     layoutSize: Layout type
+    startupPage: Open on startup
     customAccentColor: Custom accent color
     hyperlegibleFont: Atkinson Hyperlegible font
     shouldCheckForUpdates: Check for Saber updates
@@ -158,6 +159,11 @@ settings:
     auto: Auto
     phone: Phone
     tablet: Tablet
+  startupPages:
+    home: Home
+    lastNote: Last note
+    newNote: New note
+    whiteboard: Whiteboard
   accentColorPicker:
     pickAColor: Pick a color
   systemLanguage: Auto

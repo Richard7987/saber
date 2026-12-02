@@ -82,6 +82,12 @@ abstract class _SettingsStows {
     (int value) => TargetPlatform.values[value],
   );
 
+  static final startupPage = TransformedStow(
+    stows.startupPage,
+    (StartupPage value) => value.index,
+    (int value) => StartupPage.values[value],
+  );
+
   static final layoutSize = TransformedStow(
     stows.layoutSize,
     (LayoutSize value) => value.index,
@@ -320,6 +326,52 @@ class _SettingsPageState extends State<SettingsPage> {
                         semanticLabel: t.settings.layoutSizes.tablet,
                       ),
                     ),
+                  ],
+                ),
+                SettingsSelection(
+                  title: t.settings.prefLabels.startupPage,
+                  subtitle: switch (stows.startupPage.value) {
+                    .home => t.settings.startupPages.home,
+                    .lastNote => t.settings.startupPages.lastNote,
+                    .newNote => t.settings.startupPages.newNote,
+                    .whiteboard => t.settings.startupPages.whiteboard,
+                  },
+                  afterChange: (_) => setState(() {}),
+                  iconBuilder: (i) => switch (StartupPage.values[i]) {
+                    .home => Icons.home,
+                    .lastNote => Icons.history,
+                    .newNote => Icons.note_add,
+                    .whiteboard => Icons.draw,
+                  },
+                  pref: _SettingsStows.startupPage,
+                  optionsWidth: 60,
+                  options: [
+                    for (final (page, icon, label) in [
+                      (
+                        StartupPage.home,
+                        Icons.home,
+                        t.settings.startupPages.home,
+                      ),
+                      (
+                        StartupPage.lastNote,
+                        Icons.history,
+                        t.settings.startupPages.lastNote,
+                      ),
+                      (
+                        StartupPage.newNote,
+                        Icons.note_add,
+                        t.settings.startupPages.newNote,
+                      ),
+                      (
+                        StartupPage.whiteboard,
+                        Icons.draw,
+                        t.settings.startupPages.whiteboard,
+                      ),
+                    ])
+                      ToggleButtonsOption(
+                        page.index,
+                        Icon(icon, semanticLabel: label),
+                      ),
                   ],
                 ),
                 SettingsColor(

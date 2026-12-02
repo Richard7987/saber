@@ -108,6 +108,7 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override late final _Translations$settings$prefDescriptions$es prefDescriptions = _Translations$settings$prefDescriptions$es._(_root);
 	@override late final _Translations$settings$themeModes$es themeModes = _Translations$settings$themeModes$es._(_root);
 	@override late final _Translations$settings$layoutSizes$es layoutSizes = _Translations$settings$layoutSizes$es._(_root);
+	@override late final _Translations$settings$startupPages$es startupPages = _Translations$settings$startupPages$es._(_root);
 	@override late final _Translations$settings$accentColorPicker$es accentColorPicker = _Translations$settings$accentColorPicker$es._(_root);
 	@override String get systemLanguage => 'Idioma del sistema';
 	@override List<String> get axisDirections => [
@@ -436,6 +437,7 @@ class _Translations$settings$prefLabels$es extends Translations$settings$prefLab
 	@override String get appTheme => 'Tema de la aplicación';
 	@override String get platform => 'Tipo de tema';
 	@override String get layoutSize => 'Tipo de disposición';
+	@override String get startupPage => 'Al abrir Saber';
 	@override String get customAccentColor => 'Color de acento personalizado';
 	@override String get hyperlegibleFont => 'Fuente hiperlegible';
 	@override String get shouldCheckForUpdates => 'Buscar actualizaciones de Saber automáticamente';
@@ -507,6 +509,19 @@ class _Translations$settings$layoutSizes$es extends Translations$settings$layout
 	@override String get auto => 'Auto';
 	@override String get phone => 'Teléfono';
 	@override String get tablet => 'Tablet';
+}
+
+// Path: settings.startupPages
+class _Translations$settings$startupPages$es extends Translations$settings$startupPages$en {
+	_Translations$settings$startupPages$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get home => 'Inicio';
+	@override String get lastNote => 'Última nota';
+	@override String get newNote => 'Nota nueva';
+	@override String get whiteboard => 'Pizarra';
 }
 
 // Path: settings.accentColorPicker
