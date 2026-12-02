@@ -2111,9 +2111,15 @@ class EditorState extends State<Editor> {
     if (!mounted) return _lastCurrentPageIndex;
 
     final screenWidth = MediaQuery.sizeOf(context).width;
+    final containerBounds =
+        _canvasGestureDetectorKey.currentState?.containerBounds;
+    final middle = containerBounds != null && containerBounds.hasBoundedHeight
+        ? containerBounds.maxHeight / 2
+        : 0.0;
 
     return _lastCurrentPageIndex = getPageIndexFromScrollPosition(
-      scrollY: -scrollY,
+      // [scrollY] is relative to the top of the screen
+      scrollY: -scrollY + middle,
       screenWidth: screenWidth,
       pages: coreInfo.pages,
     );
