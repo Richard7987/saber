@@ -1094,19 +1094,40 @@ class EditorState extends State<Editor> {
     _renameTimer = Timer(const Duration(seconds: 5), _renameFileNow);
   }
 
+  /// The previous paths of this note, whose assets are deleted
+  /// once the editor closes (see [_renameFileNow]).
+  final _renamedFromPaths = <String>{};
+
   Future<void> _renameFileNow() async {
     final newName = filenameTextEditingController.text.trim();
     if (newName == coreInfo.fileName) return;
 
     if (_filenameFormKey.currentState?.validate() ??
         _validateFilenameTextField(newName) == null) {
-      coreInfo.filePath = await FileManager.moveFile(
-        coreInfo.filePath + Editor.extension,
+      final oldFilePath = coreInfo.filePath + Editor.extension;
+      // The assets are copied instead of moved because the open images
+      // and PDFs still read from the old files (and on Windows,
+      // an open PDF can't be moved).
+      final newFilePath = await FileManager.moveFile(
+        oldFilePath,
         newName.trim() + Editor.extension,
+        alsoMoveAssets: false,
       );
-      coreInfo.filePath = coreInfo.filePath.substring(
+      if (newFilePath != oldFilePath) {
+        await Future.wait([
+          FileManager.copyAssets(oldFilePath, newFilePath),
+          if (FileManager.getFile('$oldFilePath.p').existsSync())
+            FileManager.moveFile(
+              '$oldFilePath.p',
+              '$newFilePath.p',
+              replaceExistingFile: true,
+            ),
+        ]);
+        _renamedFromPaths.add(oldFilePath);
+      }
+      coreInfo.filePath = newFilePath.substring(
         0,
-        coreInfo.filePath.lastIndexOf(Editor.extension),
+        newFilePath.lastIndexOf(Editor.extension),
       );
       needsNaming = false;
     }
@@ -2170,8 +2191,20 @@ class EditorState extends State<Editor> {
         filenameTextEditingController.dispose();
       }
       await saveToFile();
+      await _removeAssetsFromBeforeRenaming();
     } finally {
       coreInfo.dispose();
     }
+  }
+
+  Future<void> _removeAssetsFromBeforeRenaming() async {
+    final currentPath = coreInfo.filePath + Editor.extension;
+    await Future.wait([
+      for (final oldPath in _renamedFromPaths)
+        // Unless the note was renamed back, or another note took the name
+        if (oldPath != currentPath &&
+            !FileManager.getFile(oldPath).existsSync())
+          FileManager.removeUnusedAssets(oldPath, numAssets: 0),
+    ]);
   }
 }

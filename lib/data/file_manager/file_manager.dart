@@ -476,6 +476,24 @@ class FileManager {
     }
   }
 
+  /// Copies the numbered assets of the note at [fromPath] to [toPath].
+  ///
+  /// Used when renaming a note that's open in the editor,
+  /// since its images and PDFs keep reading from the original asset files.
+  static Future<void> copyAssets(String fromPath, String toPath) async {
+    final futures = <Future>[];
+    for (int assetNumber = 0; true; assetNumber++) {
+      final assetFile = getFile('$fromPath.$assetNumber');
+      if (!assetFile.existsSync()) break;
+      futures.add(
+        assetFile.readAsBytes().then(
+          (bytes) => writeFile('$toPath.$assetNumber', bytes, awaitWrite: true),
+        ),
+      );
+    }
+    await Future.wait(futures);
+  }
+
   static Future removeUnusedAssets(
     String filePath, {
     required int numAssets,
