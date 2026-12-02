@@ -204,7 +204,7 @@ void main() {
             onDrawStart: (_) {},
             onDrawUpdate: (_) {},
             onDrawEnd: (_) {},
-            updatePointerData: (_, _) {},
+            updatePointerData: (_, _, _) {},
             onHovering: () {},
             onHoveringEnd: () {},
             onStylusButtonChanged: (_) {},
