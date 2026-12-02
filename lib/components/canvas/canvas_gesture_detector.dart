@@ -406,6 +406,29 @@ class CanvasGestureDetectorState extends State<CanvasGestureDetector> {
         transformation;
   }
 
+  /// When the toolbar is above or left of the canvas and grows (e.g. when
+  /// the selection bar opens), the canvas shrinks from that side.
+  /// This moves the content so it stays in the same place on screen.
+  void _keepContentInPlace(BoxConstraints old, BoxConstraints now) {
+    if (!old.hasBoundedWidth || !old.hasBoundedHeight) return;
+    final dx = old.maxWidth - now.maxWidth;
+    final dy = old.maxHeight - now.maxHeight;
+    final (shiftX, shiftY) = switch (stows.editorToolbarAlignment.value) {
+      .up when dx == 0 => (0.0, -dy),
+      .left when dy == 0 => (-dx, 0.0),
+      _ => (0.0, 0.0),
+    };
+    if (shiftX == 0 && shiftY == 0) return;
+    // Modified in place because this runs during layout,
+    // before the canvas reads the transform
+    widget._transformationController.value.leftTranslateByDouble(
+      shiftX,
+      shiftY,
+      0,
+      1,
+    );
+  }
+
   void _listenerPointerEvent(PointerEvent event) {
     final isStylus =
         event.kind == PointerDeviceKind.stylus ||
@@ -486,6 +509,7 @@ class CanvasGestureDetectorState extends State<CanvasGestureDetector> {
           child: GestureDetector(
             child: LayoutBuilder(
               builder: (BuildContext context, BoxConstraints containerBounds) {
+                _keepContentInPlace(this.containerBounds, containerBounds);
                 this.containerBounds = containerBounds;
 
                 return InteractiveCanvasViewer.builder(
