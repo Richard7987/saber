@@ -19,6 +19,7 @@ import 'package:saber/components/toolbar/size_picker.dart';
 import 'package:saber/components/toolbar/toolbar_button.dart';
 import 'package:saber/data/editor/page.dart';
 import 'package:saber/data/extensions/color_extensions.dart';
+import 'package:saber/data/pencil_interaction.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tools/_tool.dart';
 import 'package:saber/data/tools/eraser.dart';
@@ -96,10 +97,44 @@ class _ToolbarState extends State<Toolbar> {
   @override
   void initState() {
     _assignKeybindings();
+    PencilInteraction.addListener(_onPencilGesture);
 
     DynamicMaterialApp.addFullscreenListener(_setState);
 
     super.initState();
+  }
+
+  /// The tool used before [Toolbar.currentTool],
+  /// for the Apple Pencil's "switch to previous tool" action.
+  Tool? _previousTool;
+
+  @override
+  void didUpdateWidget(Toolbar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final oldTool = oldWidget.currentTool;
+    if (oldTool.toolId != widget.currentTool.toolId &&
+        oldTool != Tool.textEditing) {
+      _previousTool = oldTool;
+    }
+  }
+
+  /// Does what the user chose for the gesture in the system settings,
+  /// like the equivalent keyboard shortcuts.
+  void _onPencilGesture(PencilGesture gesture, PencilPreferredAction action) {
+    if (widget.readOnly) return;
+    switch (action) {
+      case .switchEraser:
+        toggleEraser();
+      case .switchPrevious:
+        final previousTool = _previousTool;
+        if (previousTool == null) return;
+        toolOptionsType.value = .hide;
+        widget.setTool(previousTool);
+      case .showColorPalette || .showInkAttributes || .showContextualPalette:
+        toggleColorOptions();
+      case .ignore || .runSystemShortcut:
+        break;
+    }
   }
 
   void _setState() => setState(() {});
@@ -568,6 +603,7 @@ class _ToolbarState extends State<Toolbar> {
     DynamicMaterialApp.setFullscreen(false, updateSystem: true);
 
     _removeKeybindings();
+    PencilInteraction.removeListener(_onPencilGesture);
     super.dispose();
   }
 }
