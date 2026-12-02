@@ -74,7 +74,7 @@ void main() {
       );
     }
 
-    final List<Stroke> erasedStrokes = eraser.onDragEnd();
+    final List<Stroke> erasedStrokes = eraser.onDragEnd().erased;
     expect(
       erasedStrokes.length,
       strokesToErase.length,

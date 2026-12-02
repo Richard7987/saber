@@ -116,6 +116,7 @@ settings:
     maxImageSize: Tamaño máximo de la imagen
     autoClearWhiteboardOnExit: Borrar la pizarra después de salir de la aplicación
     disableEraserAfterUse: Desactivar automáticamente la goma de borrar
+    partialEraser: Borrador parcial
     hideFingerDrawingToggle: Ocultar la opción para activar/desactivar la escritura con el dedo
     autoDisableFingerDrawingWhenStylusDetected: Desactivar dibujo con el dedo automáticamente
     editorPromptRename: Solicitarte cambiar el nombre de nuevas notas
@@ -133,6 +134,7 @@ settings:
     preferGreyscale: Para pantallas con tinta electrónica
     autoClearWhiteboardOnExit: Aún se sincronizará con tus otros dispositivos
     disableEraserAfterUse: Volver automáticamente al bolígrafo tras usar la goma
+    partialEraser: Borra solo la parte del trazo que tocas, en lugar del trazo completo
     maxImageSize: Las imágenes más grandes que este valor serán comprimidas
     hideFingerDrawing:
       shown: Evita cambios accidentales

@@ -471,6 +471,16 @@ class EditorState extends State<Editor> {
         final quill = coreInfo.pages[historic.pageIndex].quill;
         quill.controller.redo();
 
+      case (final HistoricReplace historic):
+        for (final stroke in historic.added) {
+          coreInfo.pages[stroke.pageIndex].strokes.remove(stroke);
+        }
+        for (final stroke in historic.removed) {
+          createPage(stroke.pageIndex);
+          coreInfo.pages[stroke.pageIndex].insertStroke(stroke);
+        }
+        removeExcessPages();
+
       case (final HistoricColorChange historic):
         for (final entry in historic.colorChanges.entries) {
           entry.key.color = entry.value.previous;
@@ -561,6 +571,20 @@ class EditorState extends State<Editor> {
 
   static const changePageThreshold = 50.0;
 
+  void _eraseAt(Offset position, EditorPage page) {
+    final eraser = currentTool as Eraser;
+    if (stows.partialEraser.value) {
+      final affected = eraser.erasePartially(position, page.strokes.toList());
+      for (final (:stroke, :parts) in affected) {
+        final index = page.strokes.indexOf(stroke);
+        page.strokes.replaceRange(index, index + 1, parts);
+      }
+    } else {
+      final erased = eraser.checkForOverlappingStrokes(position, page.strokes);
+      erased.forEach(page.strokes.remove);
+    }
+  }
+
   void onDrawStart(ScaleStartDetails details) {
     final page = coreInfo.pages[dragPageIndex!];
     final position = page.renderBox!.globalToLocal(details.focalPoint);
@@ -574,12 +598,7 @@ class EditorState extends State<Editor> {
         currentPressure,
       );
     } else if (currentTool is Eraser) {
-      for (final stroke in (currentTool as Eraser).checkForOverlappingStrokes(
-        position,
-        page.strokes,
-      )) {
-        page.strokes.remove(stroke);
-      }
+      _eraseAt(position, page);
       removeExcessPages();
     } else if (currentTool is Select) {
       final select = currentTool as Select;
@@ -618,12 +637,7 @@ class EditorState extends State<Editor> {
       (currentTool as Pen).onDragUpdate(position, currentPressure);
       page.redrawStrokes();
     } else if (currentTool is Eraser) {
-      for (final stroke in (currentTool as Eraser).checkForOverlappingStrokes(
-        position,
-        page.strokes,
-      )) {
-        page.strokes.remove(stroke);
-      }
+      _eraseAt(position, page);
       page.redrawStrokes();
       removeExcessPages();
     } else if (currentTool is Select) {
@@ -780,14 +794,18 @@ class EditorState extends State<Editor> {
         page.insertStroke(newStroke);
         history.recordChange(HistoricAdd(strokes: [newStroke], images: []));
       } else if (currentTool is Eraser) {
-        final erased = (currentTool as Eraser).onDragEnd();
+        final (:erased, :added) = (currentTool as Eraser).onDragEnd();
         if (stylusButtonWasPressed || stows.disableEraserAfterUse.value) {
           // restore previous tool
           stylusButtonWasPressed = false;
           currentTool = _lastNonEraserTool;
         }
         if (erased.isEmpty) return;
-        history.recordChange(HistoricDelete(strokes: erased, images: []));
+        history.recordChange(
+          added.isEmpty
+              ? HistoricDelete(strokes: erased, images: [])
+              : HistoricReplace(removed: erased, added: added),
+        );
       } else if (currentTool is Select) {
         if (moveOffset == .zero) return;
         final select = currentTool as Select;

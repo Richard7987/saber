@@ -251,6 +251,16 @@ class const HistoricQuillReverseChange({
       .new(pageIndex: pageIndex, quillChange: quillChange);
 }
 
+/// Some strokes were replaced by others,
+/// e.g. split into parts by a partial eraser.
+class const HistoricReplace({
+  required final List<Stroke> removed,
+  required final List<Stroke> added,
+}) extends Historic {
+  @override
+  HistoricReplace reverse() => .new(removed: added, added: removed);
+}
+
 /// Some strokes' colors were changed.
 class const HistoricColorChange({
   required final int pageIndex,

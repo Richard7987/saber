@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:saber/components/canvas/_circle_stroke.dart';
+import 'package:saber/components/canvas/_rectangle_stroke.dart';
 import 'package:saber/components/canvas/_stroke.dart';
 
 import 'package:saber/data/tools/_tool.dart';
@@ -14,6 +16,7 @@ class Eraser extends Tool {
   late final double sqrSize = square(size);
 
   List<Stroke> _erased = [];
+  List<Stroke> _added = [];
 
   new({this.size = 10});
 
@@ -30,17 +33,53 @@ class Eraser extends Tool {
       final stroke = strokes[i];
       if (_shouldStrokeBeErased(eraserPos, stroke, sqrSize)) {
         overlapping.add(stroke);
-        _erased.add(stroke);
+        _recordErased(stroke);
       }
     }
     return overlapping;
   }
 
-  /// Returns the strokes that have been erased during this drag.
-  List<Stroke> onDragEnd() {
-    final List<Stroke> erased = _erased;
+  /// Erases only the parts of [strokes] close to [eraserPos].
+  ///
+  /// Returns each affected stroke with the strokes that should replace it,
+  /// which are empty if the whole stroke was erased.
+  /// Shapes are always erased whole.
+  List<({Stroke stroke, List<Stroke> parts})> erasePartially(
+    Offset eraserPos,
+    List<Stroke> strokes,
+  ) {
+    final result = <({Stroke stroke, List<Stroke> parts})>[];
+    for (final stroke in strokes) {
+      if (!_shouldStrokeBeErased(eraserPos, stroke, sqrSize)) continue;
+
+      final List<Stroke> parts;
+      if (stroke is CircleStroke || stroke is RectangleStroke) {
+        parts = const [];
+      } else {
+        // Reaching the edge of a thick stroke is enough to erase there
+        parts = stroke.eraseAround(eraserPos, size + stroke.options.size / 2);
+        if (parts.length == 1 && identical(parts.single, stroke)) continue;
+      }
+
+      _recordErased(stroke);
+      _added.addAll(parts);
+      result.add((stroke: stroke, parts: parts));
+    }
+    return result;
+  }
+
+  void _recordErased(Stroke stroke) {
+    // Parts created earlier in this drag were never in the history
+    if (!_added.remove(stroke)) _erased.add(stroke);
+  }
+
+  /// Returns the strokes that have been erased during this drag,
+  /// and the parts of them that were left (with a partial eraser).
+  ({List<Stroke> erased, List<Stroke> added}) onDragEnd() {
+    final result = (erased: _erased, added: _added);
     _erased = [];
-    return erased;
+    _added = [];
+    return result;
   }
 
   static bool _shouldStrokeBeErased(

@@ -698,6 +698,9 @@ class Translations$settings$prefLabels$en {
 	/// en: 'Auto-disable the eraser'
 	String get disableEraserAfterUse => 'Auto-disable the eraser';
 
+	/// en: 'Partial eraser'
+	String get partialEraser => 'Partial eraser';
+
 	/// en: 'Hide the finger drawing toggle'
 	String get hideFingerDrawingToggle => 'Hide the finger drawing toggle';
 
@@ -754,6 +757,9 @@ class Translations$settings$prefDescriptions$en {
 
 	/// en: 'Automatically switches back to the pen after using the eraser'
 	String get disableEraserAfterUse => 'Automatically switches back to the pen after using the eraser';
+
+	/// en: 'Erase only the part of a stroke you touch, instead of the whole stroke'
+	String get partialEraser => 'Erase only the part of a stroke you touch, instead of the whole stroke';
 
 	/// en: 'Larger images will be compressed'
 	String get maxImageSize => 'Larger images will be compressed';

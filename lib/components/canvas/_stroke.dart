@@ -400,6 +400,57 @@ class Stroke {
     }
   }
 
+  /// Returns the parts of this stroke further than [radius] from [center]
+  /// as new strokes, or `[this]` if no part of it is that close.
+  List<Stroke> eraseAround(Offset center, double radius) {
+    final sqrRadius = radius * radius;
+    bool isErased(Offset point) =>
+        (point - center).distanceSquared <= sqrRadius;
+
+    // Adds points along long segments so the eraser can't pass between them
+    final step = max(radius / 2, 0.5);
+    final densePoints = <PointVector>[];
+    for (var i = 0; i < points.length; i++) {
+      if (i > 0) {
+        final distance = points[i - 1].distanceTo(points[i]);
+        for (var t = step; t < distance; t += step) {
+          densePoints.add(points[i - 1].lerp(t / distance, points[i]));
+        }
+      }
+      densePoints.add(points[i]);
+    }
+    if (!densePoints.any(isErased)) return [this];
+
+    final parts = <Stroke>[];
+    var part = <PointVector>[];
+    void endPart() {
+      // A single leftover point would look like debris
+      if (part.length > 1) {
+        parts.add(
+          Stroke(
+            color: color,
+            pressureEnabled: pressureEnabled,
+            options: options.copyWith(),
+            pageIndex: pageIndex,
+            page: page,
+            toolId: toolId,
+          )..points.addAll(part),
+        );
+      }
+      part = [];
+    }
+
+    for (final point in densePoints) {
+      if (isErased(point)) {
+        endPart();
+      } else {
+        part.add(point);
+      }
+    }
+    endPart();
+    return parts;
+  }
+
   Stroke copy() => Stroke(
     color: color,
     pressureEnabled: pressureEnabled,
